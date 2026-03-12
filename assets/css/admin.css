@@ -1,0 +1,278 @@
+/* Admin styles: sidebar, content cards, responsive layout */
+.admin-container {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 28px;
+    align-items: start;
+    padding: 28px 0;
+}
+
+.admin-sidebar {
+    background: #fff;
+    border-radius: 12px;
+    padding: 18px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+}
+
+.admin-sidebar h2 {
+    font-size: 18px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.admin-menu { list-style: none; padding: 6px; }
+.admin-menu ul { margin: 0; padding: 0; }
+.admin-menu li { margin: 6px 0; }
+
+a.admin-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    color: #2b2b2b;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background 0.18s, transform 0.12s;
+}
+
+a.admin-link i { width: 22px; text-align: center; color: #ff5a2b; }
+
+a.admin-link:hover { background: linear-gradient(90deg, rgba(255,90,43,0.06), rgba(255,90,43,0.03)); transform: translateY(-2px); }
+
+a.admin-link.active {
+    background: linear-gradient(90deg, rgba(255,90,43,0.14), rgba(255,90,43,0.06));
+    color: #ff5a2b;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.6), 0 6px 18px rgba(0,0,0,0.06);
+}
+
+.admin-content {
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.stat-card {
+    background: linear-gradient(180deg, #fff, #fafafa);
+    padding: 16px;
+    border-radius: 10px;
+    border: 1px solid #f0f0f0;
+    text-align: left;
+}
+
+.stat-card h3 { font-size: 14px; color: #666; margin-bottom: 8px; }
+.stat-number { font-size: 24px; font-weight: 800; color: #222; }
+
+.admin-links { display:flex; gap:12px; margin-top:12px; }
+.btn { display:inline-block; padding:10px 14px; border-radius:10px; text-decoration:none; font-weight:700; }
+.btn-primary { background: linear-gradient(90deg,#ff6b3a,#ff945d); color:white; }
+
+@media (max-width: 900px) {
+    .admin-container { grid-template-columns: 1fr; }
+    .admin-sidebar { order: 2; }
+}
+
+/* ===== Admin forms, tables, buttons, alerts ===== */
+.form { display:block; }
+.form .form-row, .form-group { margin-bottom: 12px; }
+.form label { display:block; font-weight:600; margin-bottom:6px; color:#444; }
+.form input[type="text"], .form input[type="number"], .form input[type="file"], .form select, .form textarea {
+    width:100%; padding:10px 12px; border:1px solid #e6e6e6; border-radius:8px; background:#fff; font-size:14px;
+}
+.admin-form-grid { display:grid; grid-template-columns: 1fr 320px; gap:16px; }
+@media (max-width:900px){ .admin-form-grid { grid-template-columns: 1fr; } }
+
+.admin-table { width:100%; border-collapse: collapse; margin-top:12px; background:transparent; }
+.admin-table thead th { text-align:left; padding:10px 12px; font-size:13px; color:#666; border-bottom:1px solid #eee; }
+.admin-table tbody td { padding:12px; border-bottom:1px solid #f3f3f3; vertical-align:middle; }
+.admin-table tbody tr:hover { background: linear-gradient(90deg, rgba(255,106,63,0.03), transparent); }
+
+.btn { padding:8px 12px; border-radius:8px; display:inline-block; text-decoration:none; font-weight:700; font-size:13px; }
+.btn-outline { background:transparent; border:1px solid #ddd; color:#444; }
+.btn-primary { background: linear-gradient(90deg,#ff6b3a,#ff945d); color:#fff; border:none; }
+.btn-secondary { background:#f0f0f0; color:#333; border:1px solid #e6e6e6; }
+.btn-small { padding:6px 10px; font-size:13px; border-radius:6px; }
+.btn-danger { background: linear-gradient(180deg,#ff6b6b,#ff3b3b); color:#fff; }
+
+.alert { padding:10px 12px; border-radius:8px; margin-bottom:12px; }
+.alert-success { background: linear-gradient(180deg,#e6ffef,#f7fff8); color:#1a7a3a; border:1px solid #dff6e8; }
+.alert-danger { background:#fff5f5; color:#8b1a1a; border:1px solid #ffdede; }
+
+.status-badge { display:inline-block; padding:6px 10px; border-radius:999px; font-weight:700; font-size:12px; }
+.status-active, .status-completed { background: #eafff3; color:#0a9b56; }
+.status-pending { background:#fff7e6; color:#a66b00; }
+.status-cancelled { background:#fff1f1; color:#d33; }
+
+.detail-table { width:100%; border-collapse: collapse; }
+.detail-table td { padding:8px 10px; vertical-align:top; }
+
+.inline-form select { padding:6px 8px; border-radius:6px; }
+
+/* small polish */
+.admin-content h1, .admin-content h2 { margin-bottom:14px; color:#222; }
+
+/* ===== Search / filter form in admin lists ===== */
+.admin-search {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 12px;
+}
+.admin-search input[type="text"] {
+    flex: 1;
+    padding: 9px 12px;
+    border-radius: 8px;
+    border: 1px solid #e6e6e6;
+    background: #fff;
+    font-size: 14px;
+    transition: border-color 0.14s, box-shadow 0.14s;
+}
+.admin-search input[type="text"]:focus {
+    outline: none;
+    border-color: #ff6b3a;
+    box-shadow: 0 6px 20px rgba(255,107,58,0.10);
+}
+.admin-search .btn { padding: 9px 12px; border-radius: 8px; }
+.admin-search .btn.btn-outline { border-color: #e0e0e0; background: transparent; color: #444; }
+.admin-search .btn.btn-primary { padding: 9px 12px; }
+
+@media (max-width: 600px) {
+    .admin-search { flex-direction: column; align-items: stretch; }
+    .admin-search .btn { width: 100%; }
+}
+
+/* Form action buttons: keep save/cancel balanced and aligned */
+.form-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-top: 8px;
+}
+.form-actions .btn {
+    padding: 0 16px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    line-height: 1;
+}
+.form-actions .btn.btn-outline {
+    border-color: #e6e6e6;
+    background: transparent;
+    color: #444;
+}
+@media (max-width: 600px) {
+    .form-actions { flex-direction: column; align-items: stretch; }
+    .form-actions .btn { width: 100%; }
+}
+
+/* Ensure admin-search buttons visually match form action buttons */
+.admin-search .btn { min-height: 40px; display: inline-flex; align-items: center; justify-content: center; }
+
+/* Normalize button layout so outline and primary buttons align vertically */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    box-sizing: border-box;
+}
+
+/* keep small buttons compact but vertically centered */
+.btn-small {
+    padding: 6px 10px;
+    min-height: 34px;
+}
+
+/* ensure outline buttons share same visual height */
+.btn.btn-outline {
+    padding: 0 16px;
+    height: 44px;
+    box-shadow: none;
+}
+
+/* avoid subtle baseline shifts introduced by different border sizes */
+.btn, .btn * { line-height: 1; }
+
+/* Balanced button styles for form actions and search - exact dimensions */
+:root {
+    --admin-btn-height: 44px;
+    --admin-btn-padding-x: 16px;
+    --admin-btn-radius: 8px;
+    --admin-btn-font-size: 14px;
+}
+
+.admin-content .form-actions .btn,
+.admin-search .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: var(--admin-btn-height);
+    padding: 0 var(--admin-btn-padding-x);
+    font-size: var(--admin-btn-font-size);
+    border-radius: var(--admin-btn-radius);
+    box-sizing: border-box;
+    line-height: 1;
+    text-decoration: none;
+}
+
+/* Reset native button appearance to be identical to anchors */
+button.btn, input[type="submit"].btn, input[type="button"].btn {
+    -webkit-appearance: none;
+    appearance: none;
+    background-clip: padding-box;
+    border: none; /* border applied via .btn-outline when needed */
+}
+
+/* ensure buttons and anchors align inside flex parents */
+.admin-content .form-actions .btn,
+.admin-search .btn { align-self: center; }
+
+/* Keep outline buttons aligned (no vertical nudge) */
+.btn.btn-outline { transform: none; }
+
+.admin-content .form-actions .btn-primary,
+.admin-search .btn-primary,
+.btn-primary {
+    background: linear-gradient(90deg,#ff6b3a,#ff945d);
+    color: #fff;
+    border: none;
+    box-shadow: 0 6px 18px rgba(255,107,58,0.09);
+}
+
+.admin-content .form-actions .btn-outline,
+.admin-search .btn-outline,
+.btn-outline {
+    background: transparent;
+    border: 1px solid #e6e6e6;
+    color: #444;
+}
+
+.admin-search { align-items: center; }
+.admin-search .btn { margin-left: 8px; }
+.form-actions .btn { margin-left: 8px; }
+
+@media (max-width: 600px) {
+    .admin-search .btn, .form-actions .btn { width: 100%; }
+}
+
+/* Final override: ensure primary and outline buttons share exact dimensions */
+.btn { font-size: 14px; height: 44px; padding: 0 16px; }
+.btn-primary, .btn-outline, .admin-search .btn, .form-actions .btn { height: 44px; padding: 0 16px; }
+.btn-outline { border: 1px solid #dcd6ff; color: #4b2bd6; background: transparent; }
+.btn-primary { border: none; }
+
+/* keep very small action buttons smaller */
+.btn-small { height: 34px; padding: 0 10px; font-size: 13px; }
+
